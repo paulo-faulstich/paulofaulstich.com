@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="v3/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="v3/v3.css?v=af669a2f">
+<link rel="stylesheet" href="v3/v3.css?v=8cf69b67">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -104,20 +104,20 @@
       <p class="label">01 / Selected work</p>
       <h2 id="work-h">Ideas, made <em>real.</em></h2>
     </div>
-    <p class="aside">Case studies at the intersection of fintech, Web3, platforms and AI.</p>
+    <p class="aside"><span>Case studies at the intersection of fintech, Web3, platforms and AI.</span> <span>Each one I took from zero to one: the problem, the product calls and the build.</span></p>
   </div>
 
   <div class="track" id="track" tabindex="0" aria-label="Projects, scroll horizontally">
     <article class="card">
-      <div class="stage" data-shots>
-        <a class="scene s-sage" href="https://github.com/paulo-faulstich/ev-charging-billing" target="_blank" rel="noopener" aria-label="EV ChargeOps on GitHub">
+      <div class="shotbox" data-shots>
+        <a class="scene s-ev" href="https://github.com/paulo-faulstich/ev-charging-billing" target="_blank" rel="noopener" aria-label="EV ChargeOps on GitHub">
           <span class="num" aria-hidden="true">01</span>
           <span class="win">
             <img class="on" data-cap="Overview" src="assets/ev-overview.webp" width="1600" height="1000" alt="EV ChargeOps overview of a closed month: energy, assigned sessions and daily consumption">
             <img data-cap="Closing" src="assets/ev-closing.webp" width="1600" height="1000" loading="lazy" alt="Closing screen: sessions assigned, energy to bill, what the building recovered and the invoices issued per unit">
             <img data-cap="Invoice" src="assets/ev-invoice.webp" width="1600" height="1000" loading="lazy" alt="Invoice for one unit: the total, its three components and the charging sessions behind it">
           </span>
-          <span class="open">View project <span aria-hidden="true">↗</span></span>
+          <span class="open" aria-hidden="true">↗</span>
         </a>
         <div class="shots" hidden>
           <button type="button" aria-label="Previous screen">←</button>
@@ -125,23 +125,25 @@
           <button type="button" aria-label="Next screen">→</button>
         </div>
       </div>
-      <p class="tags">Billing <span aria-hidden="true">·</span> Reconciliation <span aria-hidden="true">·</span> Prototype</p>
+      <p class="tags">Billing <span aria-hidden="true">·</span> Reconciliation <span aria-hidden="true">·</span> Operations</p>
       <h3>EV ChargeOps</h3>
-      <p class="one">Turns a shared charger's export into an auditable invoice per apartment.</p>
-      <p class="scope">Working prototype with synthetic data. It started as an entry in an industry challenge run by GoodWe with FIAP.</p>
-      <p class="links"><a href="https://github.com/paulo-faulstich/ev-charging-billing/tree/main/docs/product" target="_blank" rel="noopener">Product docs</a><a href="https://github.com/paulo-faulstich/ev-charging-billing" target="_blank" rel="noopener">Code</a></p>
+      <dl class="ps">
+        <div class="ps-problem"><dt>Problem</dt><dd>When a building shares one EV charger, someone has to split the bill, and residents have to trust the split.</dd></div>
+        <div><dt>Solution</dt><dd>The back office for shared chargers: sessions, tariffs, cost sharing and a monthly closing every resident can audit.</dd></div>
+      </dl>
+      <p class="links"><a href="https://github.com/paulo-faulstich/ev-charging-billing/tree/main/docs/product" target="_blank" rel="noopener" title="Problem frame, PRD and success metrics">PM artifacts</a><a href="https://github.com/paulo-faulstich/ev-charging-billing" target="_blank" rel="noopener">Code</a></p>
     </article>
 
     <article class="card">
-      <div class="stage" data-shots>
-        <a class="scene s-violet" href="https://github.com/paulo-faulstich/rpc-reliability-monitor" target="_blank" rel="noopener" aria-label="RPC reliability monitor on GitHub">
+      <div class="shotbox" data-shots>
+        <a class="scene s-rpc" href="https://github.com/paulo-faulstich/rpc-reliability-monitor" target="_blank" rel="noopener" aria-label="RPC reliability monitor on GitHub">
           <span class="num" aria-hidden="true">02</span>
           <span class="win">
             <img class="on" data-cap="Overview" src="assets/rpc-overview.webp" width="1600" height="1000" loading="lazy" alt="RPC reliability monitor overview: recommended primary, healthy providers and a response time chart for three providers on a Chainlink BTC/USD feed">
             <img data-cap="Providers" src="assets/rpc-providers.webp" width="1600" height="1000" loading="lazy" alt="Providers screen: latency, median, success rate, block height and feed answer for each provider">
             <img data-cap="Activity" src="assets/rpc-activity.webp" width="1600" height="1000" loading="lazy" alt="Activity screen: a log of recent checks with the primary provider and the fastest response">
           </span>
-          <span class="open">View project <span aria-hidden="true">↗</span></span>
+          <span class="open" aria-hidden="true">↗</span>
         </a>
         <div class="shots" hidden>
           <button type="button" aria-label="Previous screen">←</button>
@@ -149,23 +151,25 @@
           <button type="button" aria-label="Next screen">→</button>
         </div>
       </div>
-      <p class="tags">Chainlink Data Feeds <span aria-hidden="true">·</span> Ethereum Sepolia <span aria-hidden="true">·</span> Prototype</p>
-      <h3>RPC reliability monitor</h3>
-      <p class="one">Compares RPC providers on a Chainlink price feed: response time, availability and data freshness.</p>
-      <p class="scope">A monitoring prototype. It recommends providers; it does not route traffic or operate Chainlink nodes.</p>
-      <p class="links"><a href="https://github.com/paulo-faulstich/rpc-reliability-monitor/tree/main/pm-operating-model" target="_blank" rel="noopener">Case study</a><a href="https://github.com/paulo-faulstich/rpc-reliability-monitor" target="_blank" rel="noopener">Code</a></p>
+      <p class="tags">Web3 infrastructure <span aria-hidden="true">·</span> Chainlink Data Feeds <span aria-hidden="true">·</span> Monitoring</p>
+      <h3>RPC Reliability Monitor</h3>
+      <dl class="ps">
+        <div class="ps-problem"><dt>Problem</dt><dd>An RPC provider can keep answering while it serves old data, and a liveness check will not catch it.</dd></div>
+        <div><dt>Solution</dt><dd>A health check for a Web3 product's RPC layer: it compares providers side by side and recommends which one to trust.</dd></div>
+      </dl>
+      <p class="links"><a href="https://github.com/paulo-faulstich/rpc-reliability-monitor/tree/main/pm-operating-model" target="_blank" rel="noopener" title="Problem frame, hypotheses, PRD, epics, metrics, roadmap and tech spec">PM artifacts</a><a href="https://github.com/paulo-faulstich/rpc-reliability-monitor" target="_blank" rel="noopener">Code</a></p>
     </article>
 
     <article class="card">
-      <div class="stage" data-shots>
-        <a class="scene s-ink" href="https://github.com/paulo-faulstich/hedera-star-loyalty" target="_blank" rel="noopener" aria-label="Loyalty token prototype on GitHub">
+      <div class="shotbox" data-shots>
+        <a class="scene s-hedera" href="https://github.com/paulo-faulstich/hedera-star-loyalty" target="_blank" rel="noopener" aria-label="Loyalty token prototype on GitHub">
           <span class="num" aria-hidden="true">03</span>
           <span class="win">
             <img class="on" data-cap="Brand" src="assets/hedera-brand.webp" width="1600" height="1000" loading="lazy" alt="Brand console of the loyalty prototype: royalty earned, rewards issued, treasury balance, redemption rate and a chart of the member balance">
             <img data-cap="Member" src="assets/hedera-member.webp" width="1600" height="1000" loading="lazy" alt="Member view: STAR balance, a form to redeem with the brand and the earn and redeem history">
             <img data-cap="Platform" src="assets/hedera-platform.webp" width="1600" height="1000" loading="lazy" alt="Platform console: token schema, account balances and the transfers with the fees the network assessed">
           </span>
-          <span class="open">View project <span aria-hidden="true">↗</span></span>
+          <span class="open" aria-hidden="true">↗</span>
         </a>
         <div class="shots" hidden>
           <button type="button" aria-label="Previous screen">←</button>
@@ -173,23 +177,25 @@
           <button type="button" aria-label="Next screen">→</button>
         </div>
       </div>
-      <p class="tags">Hedera <span aria-hidden="true">·</span> Testnet <span aria-hidden="true">·</span> Prototype</p>
-      <h3>Loyalty token prototype</h3>
-      <p class="one">A loyalty token and audit trail built on Hedera's token and messaging services.</p>
-      <p class="scope">A testnet prototype and retrospective product case study.</p>
-      <p class="links"><a href="https://github.com/paulo-faulstich/hedera-star-loyalty/tree/main/pm-operating-model" target="_blank" rel="noopener">Case study</a><a href="https://github.com/paulo-faulstich/hedera-star-loyalty" target="_blank" rel="noopener">Code</a></p>
+      <p class="tags">Tokenization <span aria-hidden="true">·</span> Loyalty <span aria-hidden="true">·</span> Hedera</p>
+      <h3>STAR Loyalty</h3>
+      <dl class="ps">
+        <div class="ps-problem"><dt>Problem</dt><dd>Loyalty points are a liability nobody outside the merchant can audit.</dd></div>
+        <div><dt>Solution</dt><dd>A tokenized loyalty program on Hedera: rewards, redemptions and a royalty on every transfer, recorded on a public ledger.</dd></div>
+      </dl>
+      <p class="links"><a href="https://github.com/paulo-faulstich/hedera-star-loyalty/tree/main/pm-operating-model" target="_blank" rel="noopener" title="Problem frame, hypotheses, PRD, epics, metrics, roadmap and tech spec">PM artifacts</a><a href="https://github.com/paulo-faulstich/hedera-star-loyalty" target="_blank" rel="noopener">Code</a></p>
     </article>
 
     <article class="card">
-      <div class="stage" data-shots>
-        <a class="scene s-sage" href="https://github.com/paulo-faulstich/citizen-assist-ai" target="_blank" rel="noopener" aria-label="Citizen Assist AI on GitHub">
+      <div class="shotbox" data-shots>
+        <a class="scene s-citizen" href="https://github.com/paulo-faulstich/citizen-assist-ai" target="_blank" rel="noopener" aria-label="Citizen Assist AI on GitHub">
           <span class="num" aria-hidden="true">04</span>
           <span class="win">
             <img class="on" data-cap="Home" src="assets/citizen-home.webp" width="1600" height="1000" loading="lazy" alt="Citizen Assist AI home screen: four shortcuts to common public services, a field to type a question and a PT / EN language switch">
             <img data-cap="Answer" src="assets/citizen-answer.webp" width="1600" height="1000" loading="lazy" alt="Answer screen: the guidance, a warning about personal data, the official GOV.BR source and the date it was checked">
             <img data-cap="Topics" src="assets/citizen-topics.webp" width="1600" height="1000" loading="lazy" alt="Topics screen: the GOV.BR account entries grouped by access, account level, security and signature">
           </span>
-          <span class="open">View project <span aria-hidden="true">↗</span></span>
+          <span class="open" aria-hidden="true">↗</span>
         </a>
         <div class="shots" hidden>
           <button type="button" aria-label="Previous screen">←</button>
@@ -197,10 +203,12 @@
           <button type="button" aria-label="Next screen">→</button>
         </div>
       </div>
-      <p class="tags">Civic tech <span aria-hidden="true">·</span> Public services <span aria-hidden="true">·</span> Prototype</p>
+      <p class="tags">Civic tech <span aria-hidden="true">·</span> Public services <span aria-hidden="true">·</span> Search</p>
       <h3>Citizen Assist AI</h3>
-      <p class="one">Points people to the right Brazilian federal service, with the official source and check date on every answer.</p>
-      <p class="scope">A prototype that started in FIAP's Global Solution challenge. Search is deterministic over 15 verified entries; no language model runs in it.</p>
+      <dl class="ps">
+        <div class="ps-problem"><dt>Problem</dt><dd>Finding the right government service online is often harder than using it.</dd></div>
+        <div><dt>Solution</dt><dd>A public-service assistant built to be traceable: verified answers with their source, and a clear “no answer” when it has none.</dd></div>
+      </dl>
       <p class="links"><a href="https://github.com/paulo-faulstich/citizen-assist-ai#evaluation" target="_blank" rel="noopener">Evaluation</a><a href="https://github.com/paulo-faulstich/citizen-assist-ai" target="_blank" rel="noopener">Code</a></p>
     </article>
   </div>
@@ -228,9 +236,9 @@
         <ul class="roles"><li><b>Head of Product, US</b><span>2026 – Present</span></li><li><b>Head of Fintech &amp; Web3 Solutions</b><span>2022 – 2026</span></li><li><b>Technical PM &amp; Director of Integration</b><span>2021 – 2022</span></li></ul>
       </div>
       <div class="text">
-        <p>I own product strategy and the roadmap for Twism&#8217;s loyalty and payments platform: payments, wallets, eCommerce and POS integrations, and the Twism token, from tokenomics and smart contracts to the treasury platform.</p>
-        <p>I also lead R&amp;D on AI capabilities, from LLM use cases and agents to AI-assisted automation. As Head of Product, US, I now lead Twism&#8217;s go-to-market in the United States.</p>
-        <p>I started as Director of Integration, designing the ledger and transaction systems behind high-volume payments and rewards, and integrating POS systems and payment providers.</p>
+        <p>I joined as Technical PM and Director of Integration, connecting Twism to the systems merchants already run: eCommerce platforms such as Shopify, Wix and WooCommerce, POS systems such as Square, Toast and Clover, and their payment processors. I was also the product manager leading the team behind Twism&#8217;s proprietary ledger, now patent-pending: the transaction system for high-volume payments and rewards.</p>
+        <p>I then led the fintech and Web3 side of the product: payments, wallets and the Twism token, from tokenomics and Solidity smart contracts to the treasury platform. Along the way I worked with banking-as-a-service, KYC/KYB and wallet-as-a-service providers.</p>
+        <p>Today, as Head of Product, US, I own Twism&#8217;s product strategy and roadmap for the U.S. market and lead its go-to-market.</p>
       </div>
     </li>
     <li>
@@ -240,9 +248,9 @@
         <ul class="roles"><li><b>Co-founder &#183; Product lead, US</b><span>2019 – 2021</span></li><li><b>Co-founder &#183; Engineer &amp; PM, Key Accounts</b><span>2010 – 2019</span></li></ul>
       </div>
       <div class="text">
-        <p>I co-founded Nodo in Brazil and helped grow it into a digital product studio of about 70 people. As a founder I wore every hat: I wrote code, ran client projects end to end and brought in new business, leading 0&#8594;1 development for clients such as Red Bull, Coca-Cola, Walmart and Sonae.</p>
-        <p>In 2019 I led our U.S. expansion and moved into product full time, running product for a UnitedHealthcare solution that supports its national sales team and for Qualcomm&#8217;s onboarding and training platforms.</p>
-        <p>Along the way we spun off Urbotip, a civic engagement app, which was acquired by Grupo RBS, one of Brazil&#8217;s largest media groups.</p>
+        <p>I co-founded Nodo and helped grow it into a digital product studio of about 70 people. I led our key accounts and their 0&#8594;1 product development.</p>
+        <p>In 2019 I led our U.S. expansion and ran product for clients such as UnitedHealthcare, on a solution that supports its national sales team, and Qualcomm, on its onboarding and training platforms.</p>
+        <p>Along the way we spun off Urbotip, a civic engagement app, which was acquired by Grupo RBS, one of Brazil&#8217;s largest media groups. Nodo itself was also later acquired.</p>
       </div>
     </li>
     <li>
@@ -252,8 +260,19 @@
         <ul class="roles"><li><b>Software Engineer</b><span>2008 – 2010</span></li></ul>
       </div>
       <div class="text">
-        <p>I started my career at Conrad Caine, a Munich-based company, working from its office in Brazil. I built software for global brands including Microsoft, Red Bull, Audi and Vodafone, from customer-facing applications to the customer-support and help-desk systems behind them.</p>
-        <p>Beyond shipping features, I engineered the custom frameworks and reusable components the team built on, so we could deliver complex products on time. It taught me early to think in systems, not just screens, which is still how I approach product.</p>
+        <p>At Conrad Caine, a Munich-based company, I worked from its office in Brazil, building software for global brands including Microsoft, Red Bull, Audi and Vodafone. The work ran from customer-facing applications to the customer-support and help-desk systems behind them.</p>
+        <p>I also engineered the custom frameworks and reusable components the team built on, so we could deliver complex products on time. That is where I learned to think in systems, and it is still how I approach product.</p>
+      </div>
+    </li>
+    <li>
+      <p class="when">2006 – 2008</p>
+      <div>
+        <h3>Voiza</h3>
+        <ul class="roles"><li><b>Software Engineer</b><span>2006 – 2008</span></li></ul>
+      </div>
+      <div class="text">
+        <p>At Voiza, a software company focused on retail, I built web applications in Java and ASP for clients such as Walmart, Sonae and Renner. I was the main technical contact for Walmart and Sonae, turning their business requirements into working software.</p>
+        <p>I also wrote the Oracle PL/SQL behind those applications, tuning queries over large volumes of data so they stayed fast and reliable, and pushed the team toward leaner development processes and shared documentation standards.</p>
       </div>
     </li>
   </ol>
@@ -265,12 +284,12 @@
     <div class="beyond-cols">
       <div>
         <h4>Build</h4>
-        <p>Fintech and Web3 products, end to end: usage-based billing for shared EV charging, a loyalty token on Hedera and a reliability monitor for Chainlink price feeds.</p>
+        <p>I take products from zero to one on my own time, across tokenization and loyalty, usage-based billing, RPC reliability monitoring and AI assistants.</p>
         <a href="#work">See the projects <span aria-hidden="true">&#8594;</span></a>
       </div>
       <div>
         <h4>Learn</h4>
-        <p>Machine learning coursework at UCLA Extension and Stanford Online, applied to the products I build.</p>
+        <p>I study on my own and take courses from UCLA Extension, Duke University and DeepLearning.AI, then apply what I learn to the products I build.</p>
       </div>
       <div>
         <h4>Mentor</h4>
@@ -325,6 +344,6 @@
   <p class="fine"><span>© 2026 Paulo Faulstich</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></p>
 </footer>
 
-<script src="v3/v3.js?v=af669a2f" defer></script>
+<script src="v3/v3.js?v=8cf69b67" defer></script>
 </body>
 </html>
