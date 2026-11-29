@@ -208,6 +208,16 @@
     root.classList.add('fx-pin');
     track.style.transform = '';
     work.style.height = '';
+    // Fit the pinned block to the viewport: when the heading, cards and controls are taller
+    // than the screen, shorten the scenes until everything shows instead of clipping the top.
+    var box = work.querySelector('.pin'), trim = 0;
+    work.style.setProperty('--pin-trim', '0px');
+    for (var pass = 0; pass < 5; pass++) {
+      var over = box.scrollHeight - window.innerHeight;
+      if (over <= 0) break;
+      trim += over + 2;
+      work.style.setProperty('--pin-trim', trim + 'px');
+    }
     var last = cards[cards.length - 1].getBoundingClientRect();
     var pad = parseFloat(getComputedStyle(track).paddingLeft) || 0;
     var dist = Math.max(0, Math.round(last.right + pad - window.innerWidth));
@@ -299,6 +309,7 @@
 // Screenshot sliders inside a project card: several screens in one window.
 (function () {
   var sliders = document.querySelectorAll('[data-shots]');
+  var players = [];
   Array.prototype.forEach.call(sliders, function (el) {
     var imgs = el.querySelectorAll('.win img');
     var nav = el.querySelector('.shots');
@@ -306,8 +317,23 @@
     var cap = nav.querySelector('.shots-cap');
     var btns = nav.querySelectorAll('button');
     var index = 0;
+    var dots = document.createElement('div');
+    dots.className = 'dots';
+    Array.prototype.forEach.call(imgs, function (img, n) {
+      var d = document.createElement('button');
+      d.type = 'button';
+      d.setAttribute('aria-label', 'Screen ' + (n + 1) + ': ' + (img.getAttribute('data-cap') || ''));
+      d.addEventListener('click', function () { warm(); show(n); if (playing) { clearInterval(timer); timer = setInterval(tick, 4000); } });
+      dots.appendChild(d);
+    });
+    nav.appendChild(dots);
     function show(i) {
       index = (i + imgs.length) % imgs.length;
+      Array.prototype.forEach.call(dots.children, function (d, n) {
+        d.classList.remove('on');
+        d.classList.toggle('done', n < index);
+        if (n === index) { void d.offsetWidth; d.classList.add('on'); }
+      });
       Array.prototype.forEach.call(imgs, function (img, n) { img.classList.toggle('on', n === index); });
       cap.textContent = '';
       cap.appendChild(document.createTextNode(imgs[index].getAttribute('data-cap') || ''));
@@ -319,7 +345,48 @@
     function warm() { Array.prototype.forEach.call(imgs, function (img) { img.loading = 'eager'; }); }
     btns[0].addEventListener('click', function () { warm(); show(index - 1); });
     btns[1].addEventListener('click', function () { warm(); show(index + 1); });
+    // Auto-advance, started and stopped from below; it holds still while the pointer rests on the card.
+    var playing = false, hovered = false, timer = null;
+    function tick() { if (!hovered) show(index + 1); }
+    function start() { if (playing) return; playing = true; warm(); nav.classList.add('auto'); show(index); timer = setInterval(tick, 4000); }
+    function stop() { if (!playing) return; playing = false; nav.classList.remove('auto'); clearInterval(timer); }
+    if (window.matchMedia && window.matchMedia('(hover:hover)').matches) {
+      el.addEventListener('mouseenter', function () { hovered = true; });
+      el.addEventListener('mouseleave', function () { hovered = false; });
+    }
+    players.push({ el: el, start: start, stop: stop });
     nav.hidden = false;
     show(0);
+    // When the window ends above the foot of the scene, the dots sit midway in that strip.
+    var scene = el.querySelector('.scene'), win = el.querySelector('.win');
+    function place() {
+      var gap = scene.clientHeight - (win.offsetTop + win.offsetHeight);
+      if (gap > dots.offsetHeight + 8) dots.style.setProperty('--dots-b', Math.round((gap - dots.offsetHeight) / 2) + 'px');
+      else dots.style.removeProperty('--dots-b');
+    }
+    place();
+    if ('ResizeObserver' in window) new ResizeObserver(place).observe(scene);
+    else window.addEventListener('resize', place);
   });
+  // Only one card plays at a time: the leftmost one that is almost fully on screen.
+  if (!players.length || (window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches)) return;
+  var raf = 0;
+  function pick() {
+    raf = 0;
+    var vw = window.innerWidth, vh = window.innerHeight, best = null, left = Infinity;
+    players.forEach(function (p) {
+      var r = p.el.getBoundingClientRect();
+      var w = Math.min(r.right, vw) - Math.max(r.left, 0), h = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+      if (r.width > 0 && w >= r.width * 0.9 && h >= r.height * 0.6) { p.seen = true; if (r.left < left) { left = r.left; best = p; } } else p.seen = false;
+    });
+    // The row ends with two cards in view, so the last one takes over once it is fully on screen.
+    var last = players[players.length - 1];
+    if (last.seen) best = last;
+    players.forEach(function (p) { if (p === best) p.start(); else p.stop(); });
+  }
+  function queue() { if (!raf) raf = requestAnimationFrame(pick); }
+  document.addEventListener('scroll', queue, { capture: true, passive: true });
+  window.addEventListener('resize', queue);
+  setInterval(queue, 800);
+  queue();
 })();

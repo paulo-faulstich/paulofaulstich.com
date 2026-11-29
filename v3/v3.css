@@ -140,26 +140,43 @@ html.menu-on{overflow:hidden}
 .track::-webkit-scrollbar{display:none}
 .card{flex:0 0 min(860px,84vw);scroll-snap-align:start;display:flex;flex-direction:column}
 .scene{position:relative;display:block;aspect-ratio:16/10;overflow:hidden}
-.s-sage{background:var(--heat)}
-.s-violet{background:var(--ink)}
-.s-ink{background:#2A211C}
-.num{position:absolute;left:18px;top:18px;z-index:2;display:grid;place-items:center;width:40px;height:40px;background:#fff;color:var(--ink);font-size:12px;font-weight:800}
-.win{position:absolute;left:10%;right:-6%;top:14%;overflow:hidden;box-shadow:0 36px 70px -24px rgba(20,8,2,.65);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.win img{width:100%;height:auto}
-.scene:hover .win{transform:translate(-10px,-10px)}
-.stage{position:relative}
+/* Each case sits in a scene tinted from its own interface, so the screen and its backdrop read as one piece. */
+.s-ev{--glow:#7f93d6;background:linear-gradient(155deg,#2f3d68,#151e38)}
+.s-rpc{--glow:#f3c6ea;background:linear-gradient(150deg,#5f6df0,#8f79e6 58%,#c48fd8)}
+.s-hedera{--glow:#a48bff;background:linear-gradient(160deg,#4a3d92,#231d4d)}
+.s-citizen{--glow:#c9efff;background:linear-gradient(150deg,#0a57c2,#3f9fe8 70%,#7cc8f5)}
+.scene::before{content:"";position:absolute;left:18%;right:-14%;top:-8%;bottom:26%;border-radius:999px 999px 0 0;background:linear-gradient(180deg,color-mix(in srgb,var(--glow) 34%,transparent),transparent 78%);pointer-events:none}
+.scene::after{content:"";position:absolute;left:6%;right:6%;bottom:-6%;height:22%;background:radial-gradient(50% 60% at 50% 40%,rgba(8,10,24,.5),transparent 70%);filter:blur(6px);pointer-events:none}
+
+.win{position:absolute;z-index:1;left:9%;right:9%;top:8%;overflow:hidden;border:clamp(4px,.75vw,8px) solid #0d1118;border-radius:clamp(10px,1.5vw,18px);background:#0d1118;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 40px 70px -28px rgba(6,8,20,.75);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.win img{width:100%;height:auto;border-radius:clamp(5px,.8vw,10px)}
+.scene:hover .win{transform:translateY(-8px)}
+.shotbox{position:relative}
 .win img + img{position:absolute;left:0;top:0}
 [data-shots] .win img{opacity:0;transition:opacity .35s ease}
 [data-shots] .win img.on{opacity:1}
-.shots{position:absolute;left:18px;bottom:18px;z-index:3;display:flex;align-items:stretch;min-height:48px;background:#fff;color:var(--ink)}
+/* The screens advance on their own in the card that leads the row; the dots at the foot of the scene jump to one. */
+.num{position:absolute;left:14px;top:11px;z-index:2;font-size:11px;font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.72)}
+.shots{position:absolute;inset:0;z-index:3;pointer-events:none}
 .shots[hidden]{display:none}
-.shots button{font:inherit;font-size:14px;font-weight:700;color:inherit;background:none;border:0;width:48px;cursor:pointer;transition:background .2s,color .2s}
-.shots button:hover{background:var(--ink);color:#fff}
-.shots-cap{margin:0;display:flex;align-items:center;gap:10px;padding:0 16px 0 6px;min-width:112px;justify-content:center;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
-.shots-cap b{font-weight:600;color:var(--ash)}
-@media (max-width:560px){.shots-cap{display:none}}
-.open{position:absolute;right:18px;bottom:18px;z-index:2;display:inline-flex;align-items:center;gap:24px;min-height:48px;padding:0 20px;background:#fff;color:var(--ink);font-size:14px;font-weight:700;transition:background .2s,color .2s}
-.scene:hover .open{background:var(--ink);color:#fff}
+.shots > button{display:none}
+.shots button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.shots-cap{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.dots{pointer-events:auto;position:absolute;left:50%;bottom:var(--dots-b,10px);transform:translateX(-50%);display:flex;padding:0 5px;border-radius:999px;background:rgba(12,15,28,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.dots button{padding:5px 2px;background:none;border:0;border-radius:999px;cursor:pointer}
+.dots button::before{content:"";display:block;width:4px;height:4px;border-radius:999px;background:rgba(255,255,255,.5);transition:width .25s,background .25s}
+.dots button.on::before{width:12px;background:rgba(255,255,255,.95)}
+.open{position:absolute;right:14px;bottom:14px;z-index:2;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;font-size:16px;font-weight:600;transition:background .2s,color .2s,border-color .2s,transform .2s;background:rgba(12,15,28,.5);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);color:#fff}
+.open:hover{background:#fff;border-color:#fff;color:var(--ink);transform:scale(1.1)}
+/* Touch screens have no hover: the dots become thin bars above the window and the screens advance on their own. */
+@media (hover:none){
+  .dots{left:50%;top:5px;bottom:auto;transform:translateX(-50%);gap:4px;padding:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .dots button{position:relative;padding:6px 0}
+  .dots button::before,.dots button.on::before{width:28px;height:3px;background:rgba(255,255,255,.32)}
+  .dots button.done::before,.shots:not(.auto) .dots button.on::before{background:#fff}
+  .shots.auto .dots button.on::after{content:"";position:absolute;left:0;top:6px;width:100%;height:3px;border-radius:999px;background:#fff;transform-origin:left;animation:shot-fill 4s linear both}
+}
+@keyframes shot-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .token{position:absolute;left:10%;top:14%;width:min(60%,470px);padding:clamp(18px,2.4vw,30px);background:var(--bone);color:var(--ink);display:flex;flex-direction:column;gap:8px;box-shadow:0 36px 70px -24px rgba(0,0,0,.7)}
 .t-net{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ember)}
 .t-sym{font-size:clamp(48px,7vw,108px);font-weight:900;font-stretch:116%;letter-spacing:-.05em;line-height:.9;margin-bottom:6px}
@@ -265,7 +282,6 @@ html.menu-on{overflow:hidden}
   .tagline{margin-top:18px}
   .cta{margin-top:20px}
   .card{flex-basis:86vw}
-  .open{right:12px;bottom:12px;min-height:44px;gap:12px}
 }
 
 /* motion — curves and rules from the emil-design-eng / animate / choreograph skills */
@@ -324,12 +340,35 @@ html.menu-on{overflow:hidden}
 .fx .contact h2{transform-origin:left bottom;will-change:transform}
 /* projects: the section pins and vertical scroll moves the cards sideways */
 .fx-pin .work{padding:0}
-.fx-pin .pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:clamp(16px,3vh,40px) 0}
+.fx-pin .pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:safe center;overflow:hidden;padding:clamp(16px,3vh,40px) 0}
 .fx-pin .work h2{font-size:clamp(36px,min(6.2vw,9vh),96px)}
 .fx-pin .track{overflow:visible;scroll-snap-type:none;margin-top:clamp(16px,2.6vh,36px);padding-bottom:0;will-change:transform}
-.fx-pin .card{flex-basis:min(860px,84vw,calc((100vh - 500px) * 1.6))}
+/* Pinned cards keep their width, so the text never reflows; when the viewport is short the scene gets shorter and crops the screen from below. */
+.fx-pin .track{--card-w:clamp(440px,42vw,720px)}
+.fx-pin .card{flex-basis:var(--card-w)}
+.fx-pin .scene{aspect-ratio:auto;height:clamp(170px,calc(100vh - 430px - var(--pin-trim,0px)),calc(var(--card-w) / 1.6))}
 .fx-pin .card .scope{display:none}
-.fx-pin .card h3{font-size:clamp(22px,min(2.8vw,3.6vh),40px)}
+/* Case text: title and links share a row; problem and solution sit side by side under a rule. */
+.card{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-content:start}
+.card > .shotbox,.card > .scene,.card > .tags,.card > .ps{grid-column:1 / -1}
+.card > h3{grid-column:1;grid-row:3}
+.card > .links{grid-column:2;grid-row:3;align-self:end;margin:0;padding-bottom:.25em}
+.ps{margin:clamp(12px,1.8vh,18px) 0 0;padding-top:clamp(12px,1.8vh,18px);border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);column-gap:clamp(18px,2vw,32px)}
+.ps div + div{padding-left:clamp(18px,2vw,32px);border-left:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.ps dt{margin-bottom:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ash)}
+.ps dd{margin:0;font-size:clamp(14.5px,1.1vw,16px);line-height:1.45;color:var(--ink)}
+.ps .ps-problem dd{color:var(--ash)}
+@media (max-width:560px){
+.card > .links{grid-column:1 / -1;grid-row:auto;padding-bottom:0;margin-top:18px}
+.ps{grid-template-columns:1fr;row-gap:14px}
+.ps div + div{padding-left:0;border-left:0}
+}
+.fx-pin .card .one{max-width:none}
+.work .aside span{display:block}
+.fx-pin .work .head{gap:clamp(10px,1.6vh,20px)}
+.fx-pin .work .head .aside{max-width:84ch;font-size:clamp(15px,1.2vw,18px);line-height:1.5}
+/* Sized from the card width so the longest title stays on one line beside its links. */
+.fx-pin .card h3{font-size:clamp(20px,calc(var(--card-w) * .043),32px);white-space:nowrap}
 .fx-pin .ctrl{margin-top:clamp(12px,2vh,24px)}
 .bar-p{flex:1;max-width:260px;height:2px;background:rgba(23,17,14,.14)}
 .bar-p i{display:block;height:100%;background:var(--ember);transform-origin:left center;transform:scaleX(0)}
@@ -352,7 +391,7 @@ html.menu-on{overflow:hidden}
 .fx-acc .faq details::details-content{height:0;overflow:clip;transition:height .35s var(--ease-out),content-visibility .35s allow-discrete}
 .fx-acc .faq details[open]::details-content{height:auto}
 /* press feedback */
-.btn,.pill,.ctrl button,.open{transition:transform .14s var(--ease-out),background-color .2s ease,color .2s ease,box-shadow .2s ease,border-color .2s ease}
+.btn,.pill,.ctrl button{transition:transform .14s var(--ease-out),background-color .2s ease,color .2s ease,box-shadow .2s ease,border-color .2s ease}
 .btn:active,.pill:active,.ctrl button:active:not(:disabled){transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){
   .stack h1,.cut,.tagline,.cta,.grid .h,.grid .v,.grid b,.rail,.cue,.ghost{animation:fade .4s ease both}
