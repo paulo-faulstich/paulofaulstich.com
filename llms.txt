@@ -1,0 +1,24 @@
+# Paulo Faulstich
+
+> Hands-on product leader in fintech, Web3 and AI. Technical PM & Head of Fintech & Web3 Solutions at Twism. Started as a software engineer, co-founded two startups that were acquired, and still builds. Based in Florida; works in English and Portuguese.
+
+The whole site is one page: https://paulofaulstich.com/
+
+## Experience
+
+- Twism (2021 to present): Technical PM & Head of Fintech & Web3 Solutions (2022 to present); Technical PM & Director of Integration (2021 to 2022). eCommerce and POS integrations, payments, wallets, the Twism token, and product manager for the team behind Twism's proprietary, patent-pending ledger.
+- Nodo (2010 to 2021): co-founder of a digital product studio of about 70 people. Led key accounts and the U.S. expansion; ran product for clients such as UnitedHealthcare and Qualcomm. Nodo was later acquired. Its spin-off Urbotip, a civic engagement app, was acquired by Grupo RBS.
+- Conrad Caine (2008 to 2010): software engineer on products for Microsoft, Red Bull, Audi and Vodafone.
+- Voiza (2006 to 2008): software engineer on retail software for clients such as Walmart, Sonae and Renner.
+
+## Case studies
+
+- [EV ChargeOps](https://github.com/paulo-faulstich/ev-charging-billing): the billing system for shared EV chargers: tariffs, cost sharing and a monthly closing residents can audit, with an AI summary that explains what blocks it.
+- [RPC Reliability Monitor](https://github.com/paulo-faulstich/rpc-reliability-monitor): a health check for a Web3 product's RPC layer that compares providers side by side and recommends which one to trust.
+- [STAR Loyalty](https://github.com/paulo-faulstich/hedera-star-loyalty): a tokenized loyalty program on Hedera: rewards, redemptions and a royalty on every transfer, recorded on a public ledger.
+- [Citizen Assist AI](https://github.com/paulo-faulstich/citizen-assist-ai): a public-service assistant built to be traceable: verified answers with their source, and a clear "no answer" when it has none.
+
+## Contact
+
+- [LinkedIn](https://www.linkedin.com/in/paulofaulstich/)
+- [GitHub](https://github.com/paulo-faulstich)
