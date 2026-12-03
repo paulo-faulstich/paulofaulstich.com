@@ -15,7 +15,7 @@ The whole site is one page: https://paulofaulstich.com/
 
 - [EV ChargeOps](https://github.com/paulo-faulstich/ev-charging-billing): the billing system for shared EV chargers: tariffs, cost sharing and a monthly closing residents can audit, with an AI summary that explains what blocks it.
 - [RPC Reliability Monitor](https://github.com/paulo-faulstich/rpc-reliability-monitor): a health check for a Web3 product's RPC layer that compares providers side by side and recommends which one to trust.
-- [STAR Loyalty](https://github.com/paulo-faulstich/hedera-star-loyalty): a tokenized loyalty program on Hedera: rewards, redemptions and a royalty on every transfer, recorded on a public ledger. On top of it, an AI agent spends a member's points inside limits the network enforces.
+- [STAR Loyalty](https://github.com/paulo-faulstich/hedera-star-loyalty): loyalty built for agentic commerce. Every reward and redemption is traceable on Hedera, and the member's AI agent shops on their behalf inside a budget the network enforces, not the code.
 - [Citizen Assist AI](https://github.com/paulo-faulstich/citizen-assist-ai): a public-service assistant built to be traceable: verified answers with their source, and a clear "no answer" when it has none.
 
 ## Contact
