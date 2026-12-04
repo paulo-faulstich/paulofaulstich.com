@@ -142,6 +142,7 @@ html.menu-on{overflow:hidden}
 .scene{position:relative;display:block;aspect-ratio:16/10;overflow:hidden}
 /* Each case sits in a scene tinted from its own interface, so the screen and its backdrop read as one piece. */
 .s-ev{--glow:#7f93d6;background:linear-gradient(155deg,#2f3d68,#151e38)}
+.s-trilho{--glow:#f59aa8;background:linear-gradient(155deg,#1e2145,#3a3494 58%,#5b4fe0)}
 .s-rpc{--glow:#f3c6ea;background:linear-gradient(150deg,#5f6df0,#8f79e6 58%,#c48fd8)}
 .s-hedera{--glow:#a48bff;background:linear-gradient(160deg,#4a3d92,#231d4d)}
 .s-citizen{--glow:#c9efff;background:linear-gradient(150deg,#0a57c2,#3f9fe8 70%,#7cc8f5)}
