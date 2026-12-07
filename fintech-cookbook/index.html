@@ -50,6 +50,11 @@ h1{margin:0;font-size:clamp(50px,6.6vw,104px);font-weight:800;font-stretch:106%;
 .right{position:fixed;top:0;bottom:0;right:0;width:46%;z-index:1;overflow:hidden;padding:110px 0 0 3vw;border-left:1px solid rgba(127,209,199,.12);-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
 .tag{font-family:var(--mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--mint);margin-bottom:18px;display:flex;align-items:center;gap:12px}
 @media (max-width:860px){.right,.word{display:none}}
+.ok-msg{display:none;align-items:center;gap:10px;margin-top:14px;font-size:15px;color:var(--pale)}
+.ok-msg i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(127,209,199,.16);color:var(--mint);font-style:normal;font-size:13px}
+.ok-msg b{color:var(--bone);font-weight:600}
+.subscribed .ok-msg{display:flex;animation:okin .4s ease}
+@keyframes okin{from{opacity:0;transform:translateY(-4px)}}
 </style></head><body>
 <div class="glow" aria-hidden="true"></div>
 <div class="right lg" aria-hidden="true"><div class="tag"><i class="dot"></i>ledger · live</div><div data-log="40"></div></div>
@@ -60,6 +65,8 @@ h1{margin:0;font-size:clamp(50px,6.6vw,104px);font-weight:800;font-stretch:106%;
 <p class="sub">Runnable recipes for products that move money.</p>
 <p class="by">A new one every two weeks, by <a href="/">Paulo Faulstich</a>.</p>
 <div class="form"><script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="30d154e9-301c-4592-ab63-a3a78a428400"></script></div>
+<p class="ok-msg" role="status"><i aria-hidden="true">✓</i><span><b>You're in.</b> The next recipe goes straight to your inbox.</span></p>
+<script>if(/[?&]subscribed=1/.test(location.search)){document.documentElement.classList.add("subscribed");history.replaceState(null,"",location.pathname)}</script>
 </main>
 <script>
 (function(){
