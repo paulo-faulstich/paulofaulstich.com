@@ -53,7 +53,11 @@ h1{margin:0;font-size:clamp(50px,6.6vw,104px);font-weight:800;font-stretch:106%;
 .ok-msg{display:none;align-items:center;gap:10px;margin-top:14px;font-size:15px;color:var(--pale)}
 .ok-msg i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(127,209,199,.16);color:var(--mint);font-style:normal;font-size:13px}
 .ok-msg b{color:var(--bone);font-weight:600}
-.subscribed .ok-msg{display:flex;animation:okin .4s ease}
+.subscribed .ok-msg,.already .ok-msg{display:flex;animation:okin .4s ease}
+.already .form{display:none}
+.already .ok-msg{margin-top:0}
+.ok-msg .again{display:none}.already .ok-msg .first{display:none}.already .ok-msg .again{display:inline}
+.subscribed.already .ok-msg .first{display:inline}.subscribed.already .ok-msg .again{display:none}
 @keyframes okin{from{opacity:0;transform:translateY(-4px)}}
 </style></head><body>
 <div class="glow" aria-hidden="true"></div>
@@ -65,8 +69,9 @@ h1{margin:0;font-size:clamp(50px,6.6vw,104px);font-weight:800;font-stretch:106%;
 <p class="sub">Runnable recipes for products that move money.</p>
 <p class="by">A new one every two weeks, by <a href="/">Paulo Faulstich</a>.</p>
 <div class="form"><script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="30d154e9-301c-4592-ab63-a3a78a428400"></script></div>
-<p class="ok-msg" role="status"><i aria-hidden="true">✓</i><span><b>You're in.</b> The next recipe goes straight to your inbox.</span></p>
-<script>if(/[?&]subscribed=1/.test(location.search)){document.documentElement.classList.add("subscribed");history.replaceState(null,"",location.pathname)}</script>
+<p class="ok-msg" role="status"><i aria-hidden="true">✓</i><span class="first"><b>You're in.</b> The next recipe goes straight to your inbox.</span><span class="again"><b>You're subscribed.</b> New recipes land in your inbox every two weeks.</span></p>
+<script>if(/[?&]subscribed=1/.test(location.search)){document.documentElement.classList.add("subscribed");history.replaceState(null,"",location.pathname)}
+(function(){var sc=document.querySelector('.form script[data-beehiiv-form]'),n=0;if(!sc)return;var t=setInterval(function(){if(sc.getAttribute('data-bhv-suppressed')==='subscribed'){document.documentElement.classList.add('already');clearInterval(t)}if(++n>40)clearInterval(t)},150)})();</script>
 </main>
 <script>
 (function(){
