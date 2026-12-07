@@ -15,6 +15,7 @@
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WXCVKBSG"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="ledger.css">
 <link rel="preload" href="../v3/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Archivo';src:url('../v3/fonts/archivo.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
@@ -61,7 +62,7 @@ h1{margin:0;font-size:clamp(50px,6.6vw,104px);font-weight:800;font-stretch:106%;
 @keyframes okin{from{opacity:0;transform:translateY(-4px)}}
 </style></head><body>
 <div class="glow" aria-hidden="true"></div>
-<div class="right lg" aria-hidden="true"><div class="tag"><i class="dot"></i>ledger · live</div><div data-log="40"></div></div>
+<div class="right" aria-hidden="true"><div class="tag"><i class="live-dot"></i>ledger · live</div><div class="ledger" data-ledger="40"></div></div>
 <header class="bar"><a href="/"><b>Paulo Faulstich</b></a><a href="https://www.linkedin.com/in/paulofaulstich/">LinkedIn ↗</a></header><main>
 <img class="mark" src="logo-mark-dark.svg" alt="">
 <p class="pre">$ make demo</p>
@@ -73,24 +74,7 @@ h1{margin:0;font-size:clamp(50px,6.6vw,104px);font-weight:800;font-stretch:106%;
 <script>if(/[?&]subscribed=1/.test(location.search)){document.documentElement.classList.add("subscribed");history.replaceState(null,"",location.pathname)}
 (function(){var sc=document.querySelector('.form script[data-beehiiv-form]'),n=0;if(!sc)return;var t=setInterval(function(){if(sc.getAttribute('data-bhv-suppressed')==='subscribed'){document.documentElement.classList.add('already');clearInterval(t)}if(++n>40)clearInterval(t)},150)})();</script>
 </main>
-<script>
-(function(){
-var R=[["refund","$42.00","auto-approved","ok"],["refund","$480.00","needs approval","wait"],["refund","$42.00","duplicate · blocked","no"],
-["kyb","m_1043","ofac: no match","ok"],["kyb","m_1088","ubo 1/2 · review","wait"],["payout","BRL 2,500.00","pix.in received","ok"],
-["payout","USD 487.31","ach.out initiated","ok"],["recon","1,284 rows","3 exceptions","wait"],["agent","GET /quote","$0.02 · within budget","ok"],
-["agent","POST /buy","$12.00 · over budget","no"],["ledger","txn_0193","dr 42.00 · cr 42.00","ok"],["card","auth 61.20","approved","ok"],
-["chargeback","cb_221","evidence sent","wait"],["sanctions","w_772","possible match · hold","no"]];
-var s=7;function rnd(){s=(s*9301+49297)%233280;return s/233280}
-function pad(n){return (n<10?"0":"")+n}
-window.fcLines=function(n,fmt){var out=[],h=9,m=0,sec=0;for(var i=0;i<n;i++){var r=R[Math.floor(rnd()*R.length)];sec+=Math.floor(rnd()*40)+3;if(sec>59){m+=Math.floor(sec/60);sec%=60}if(m>59){h++;m%=60}
-out.push(fmt("12-07 "+pad(h)+":"+pad(m)+":"+pad(sec),r))}return out.join("")};
-})();
-</script>
-<script>
-var f=function(t,r){return '<div class="l">'+t+'  <b>'+(r[0]+"            ").slice(0,12)+(r[1]+"              ").slice(0,14)+'</b><span class="'+r[3]+'">'+r[2]+'</span></div>'};
-var nb=function(x){return x.replace(/ /g,"&nbsp;").replace(/<div&nbsp;class/g,"<div class").replace(/<span&nbsp;class/g,"<span class")};
-document.querySelectorAll("[data-log]").forEach(function(el){var h=nb(fcLines(+el.dataset.log,f));el.innerHTML=el.hasAttribute("data-loop")?h+h:h+'<div class="l">$&nbsp;<span class="cur"></span></div>'});
-</script>
+<script src="ledger.js" defer></script>
 <script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
 </body>
 </html>

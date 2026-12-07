@@ -18,7 +18,8 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="v3/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="v3/v3.css?v=c00kb00k">
+<link rel="stylesheet" href="v3/v3.css?v=c00kb002">
+<link rel="stylesheet" href="fintech-cookbook/ledger.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -254,24 +255,19 @@
 </section>
 
 <section class="cook" id="cookbook" aria-labelledby="cook-h">
-  <div class="cook-in">
-    <div class="cook-copy">
-      <p class="label">Writing</p>
-      <img class="cook-mark" src="fintech-cookbook/logo-mark-dark.svg" width="64" height="64" alt="">
-      <h2 id="cook-h">Fintech <em>Cookbook.</em></h2>
-      <p class="cook-sub">Runnable recipes for products that move money. One small piece of working financial software every two weeks: the code, the product decision behind it and how to measure whether it worked.</p>
-      <a class="cook-cta" href="fintech-cookbook/">Get the recipes <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="cook-log" aria-hidden="true">
-      <p class="cook-tag"><i></i>Ledger · live</p>
-      <pre><span>09:00:25</span> payout   USD 487.31  <b class="ok">ach.out initiated</b>
-<span>09:00:37</span> refund   $480.00     <b class="wait">needs approval</b>
-<span>09:01:00</span> kyb      m_1043      <b class="ok">ofac: no match</b>
-<span>09:01:38</span> refund   $42.00      <b class="no">duplicate · blocked</b>
-<span>09:01:57</span> agent    GET /quote  <b class="ok">$0.02 · in budget</b>
-<span>09:02:37</span> agent    POST /buy   <b class="no">$12.00 · over budget</b>
-<span>09:03:20</span> recon    1,284 rows  <b class="wait">3 exceptions</b></pre>
-    </div>
+  <div class="cook-glow" aria-hidden="true"></div>
+  <div class="cook-copy">
+    <p class="label">Writing</p>
+    <img class="cook-mark" src="fintech-cookbook/logo-mark-dark.svg" width="64" height="64" alt="">
+    <p class="cook-pre">$ make demo</p>
+    <h2 id="cook-h">Fintech<br>Cookbook</h2>
+    <p class="cook-sub">Runnable recipes for products that move money.</p>
+    <p class="cook-by">A new one every two weeks: the code, the product decision behind it and how to measure whether it worked.</p>
+    <a class="cook-cta" href="fintech-cookbook/">Get the recipes <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="cook-side" aria-hidden="true">
+    <p class="cook-tag"><i class="live-dot"></i>Ledger · live</p>
+    <div class="ledger" data-ledger="18"></div>
   </div>
 </section>
 
@@ -399,5 +395,6 @@
 </footer>
 
 <script src="v3/v3.js?v=a41d7c03" defer></script>
+<script src="fintech-cookbook/ledger.js" defer></script>
 </body>
 </html>

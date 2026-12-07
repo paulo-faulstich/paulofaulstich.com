@@ -403,20 +403,18 @@ html.menu-on{overflow:hidden}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.menu,.menu.on,.menu nav a,.menu.on nav a,.burger i{transition:none}.cue span[aria-hidden]{animation:none}.win,.btn,.btn span{transition:none}.btn.solid:hover{transform:none}}
 
 
-/* Fintech Cookbook band */
-.cook{background:var(--heat);color:var(--hf);padding:clamp(72px,9vw,120px) var(--pad)}
-.cook-in{max-width:1360px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+/* Fintech Cookbook band: same look as /fintech-cookbook/ */
+.cook{position:relative;display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);min-height:min(86vh,780px);background:var(--ink);color:var(--bone);overflow:hidden;border-bottom:1px solid rgba(127,209,199,.12)}
+.cook-glow{position:absolute;left:-12%;top:5%;width:68%;height:90%;pointer-events:none;background:radial-gradient(ellipse,rgba(31,92,99,.55),rgba(31,92,99,0) 65%)}
+.cook-copy{position:relative;display:flex;flex-direction:column;justify-content:center;padding:clamp(72px,9vw,120px) var(--pad)}
 .cook .label{color:var(--pop)}
-.cook-mark{display:block;width:64px;height:auto;margin:22px 0 18px}
-.cook h2{margin:0;font-size:clamp(40px,5vw,76px);font-weight:800;letter-spacing:-.035em;line-height:.95}
-.cook h2 em{font-style:italic;font-weight:500;color:var(--hf2)}
-.cook-sub{margin:20px 0 30px;max-width:44ch;font-size:clamp(17px,1.4vw,20px);line-height:1.45;color:var(--hf2)}
-.cook-cta{display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:0 24px;background:var(--hf);color:var(--btn-ink);font-size:15px;font-weight:700;text-decoration:none;transition:background .2s,color .2s}
+.cook-mark{display:block;width:64px;height:auto;margin:26px 0 22px}
+.cook-pre{margin:0 0 12px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:15px;color:var(--pop)}
+.cook h2{margin:0;text-transform:none;font-weight:800;font-stretch:106%;font-size:clamp(50px,6.4vw,104px);letter-spacing:-.04em;line-height:.9;color:var(--bone)}
+.cook-sub{margin:26px 0 0;max-width:24ch;font-size:clamp(19px,1.8vw,25px);line-height:1.3;color:var(--hf2)}
+.cook-by{margin:16px 0 36px;max-width:46ch;font-size:15px;line-height:1.5;color:#8FA19E}
+.cook-cta{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:0 24px;background:var(--hf);color:var(--btn-ink);font-size:15px;font-weight:700;text-decoration:none;transition:background .2s}
 .cook-cta:hover{background:var(--pop)}
-.cook-log{background:var(--ink);border-radius:14px;padding:22px 26px 18px;font-family:'JetBrains Mono',ui-monospace,monospace;box-shadow:0 30px 60px rgba(0,0,0,.25);overflow:hidden}
-.cook-tag{margin:0 0 14px;display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--pop)}
-.cook-tag i{width:8px;height:8px;border-radius:50%;background:var(--pop);box-shadow:0 0 0 4px rgba(127,209,199,.15)}
-.cook-log pre{margin:0;font:inherit;font-size:clamp(11px,.95vw,14px);line-height:2;color:#8FA19E;white-space:pre;overflow:hidden}
-.cook-log pre span{color:#5C7774}
-.cook-log b{font-weight:400}.cook-log .ok{color:var(--pop)}.cook-log .wait{color:#E8C07A}.cook-log .no{color:#E58F7B}
-@media (max-width:900px){.cook-in{grid-template-columns:1fr}.cook-log{padding:18px 16px 14px}.cook-log pre{font-size:9.6px}}
+.cook-side{position:relative;border-left:1px solid rgba(127,209,199,.12);padding:clamp(72px,9vw,120px) 3vw 0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent)}
+.cook-tag{margin:0 0 18px;display:flex;align-items:center;gap:12px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--pop)}
+@media (max-width:900px){.cook{grid-template-columns:1fr;min-height:0}.cook-side{border-left:0;border-top:1px solid rgba(127,209,199,.12);height:300px;padding:28px var(--pad) 0}.cook-side .ledger{font-size:10px}}

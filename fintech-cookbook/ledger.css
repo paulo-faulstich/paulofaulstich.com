@@ -1,0 +1,10 @@
+/* shared rows for the live ledger */
+.ledger{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:clamp(11px,.92vw,13.5px);line-height:2}
+.ledger .lr{display:grid;grid-template-columns:9ch 11ch 13ch auto;gap:0 1.6ch;white-space:nowrap;color:#8FA19E}
+.ledger .t{color:#5C7774}
+.ledger .ok{color:#7FD1C7}.ledger .wait{color:#E8C07A}.ledger .no{color:#E58F7B}
+.ledger .new{animation:lr-in 1.6s ease}
+@keyframes lr-in{0%{opacity:0;transform:translateY(-8px);background:rgba(127,209,199,.14)}25%{opacity:1;transform:none}100%{background:rgba(127,209,199,0)}}
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7FD1C7;box-shadow:0 0 0 0 rgba(127,209,199,.5);animation:live 1.8s ease-out infinite}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(127,209,199,.55)}70%{box-shadow:0 0 0 9px rgba(127,209,199,0)}100%{box-shadow:0 0 0 0 rgba(127,209,199,0)}}
+@media (prefers-reduced-motion:reduce){.ledger .new,.live-dot{animation:none}}
