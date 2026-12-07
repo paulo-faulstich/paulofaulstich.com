@@ -19,120 +19,66 @@
 <style>
 @font-face{font-family:'Archivo';src:url('../v3/fonts/archivo.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:'JetBrains Mono';src:url('../v3/fonts/jetbrains-mono.woff2') format('woff2');font-weight:100 800;font-display:swap}
-:root{--teal:#1F5C63;--ink:#0F1E1F;--bone:#F3F1EA;--mint:#7FD1C7;--pale:#CDEBE7;--ash:#5E6A68;--amber:#E8C07A;--coral:#E58F7B;--mono:'JetBrains Mono',ui-monospace,monospace}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%}
-body{background:var(--bone);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:root{--teal:#1F5C63;--ink:#0F1E1F;--bone:#F3F1EA;--mint:#7FD1C7;--pale:#CDEBE7;--ash:#5E6A68;--amber:#E8C07A;--coral:#E58F7B;--mono:'JetBrains Mono',ui-monospace,monospace;--sans:'Archivo',system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-.bar{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,56px);font-size:14px}
-.bar a{text-decoration:none;color:var(--ash)}
-.bar a:hover{color:var(--teal)}
-.bar b{color:var(--ink);font-weight:600}
+.form{min-height:52px;width:100%;max-width:460px}
 
-/* background: faint terminal and ledger lines */
-.texture{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;font-family:var(--mono);font-size:clamp(12px,1.05vw,16px);line-height:1.75;color:var(--teal);opacity:.11}
-.texture pre{position:absolute;margin:0;white-space:pre}
-.texture::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 52% 66% at 28% 52%,var(--bone) 42%,rgba(243,241,234,0) 100%)}
+body{background:var(--ink);color:var(--bone)}
+.bar{position:relative;z-index:3;display:flex;justify-content:space-between;padding:22px clamp(20px,4vw,56px);font-size:14px}
+.bar a{text-decoration:none;color:#8FA19E}.bar b{color:var(--bone);font-weight:600}
+.glow{position:fixed;left:-12vw;top:8vh;width:62vw;height:84vh;z-index:0;pointer-events:none;background:radial-gradient(ellipse,rgba(31,92,99,.5),rgba(31,92,99,0) 65%)}
+main{position:relative;z-index:2;min-height:calc(100vh - 66px);display:flex;flex-direction:column;justify-content:center;padding:0 0 80px clamp(20px,8vw,140px);width:50%}
+.mark{width:72px;margin-bottom:24px}
+.pre{font-family:var(--mono);color:var(--mint);font-size:15px;margin:0 0 14px}
+h1{margin:0;font-size:clamp(50px,6.6vw,104px);font-weight:800;font-stretch:106%;letter-spacing:-.04em;line-height:.9}
+.sub{margin:26px 0 0;font-size:clamp(19px,1.8vw,25px);color:var(--pale);max-width:24ch;line-height:1.3}
+.by{margin:16px 0 40px;font-size:15px;color:#8FA19E}
+.lg{font-family:var(--mono);font-size:clamp(11px,.92vw,13.5px);line-height:2}
+.lg .l{white-space:nowrap;color:#5C7774}.lg .l b{font-weight:400;color:#8FA19E}
+.lg .ok{color:var(--mint)}.lg .wait{color:var(--amber)}.lg .no{color:var(--coral)}
+.cur{display:inline-block;width:.6em;height:1.1em;background:var(--mint);vertical-align:-.2em;animation:blink 1s steps(1) infinite}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(127,209,199,.15);animation:blink 1.6s ease infinite}
+@keyframes blink{50%{opacity:.25}}
+.scroll{animation:up 80s linear infinite}
+@keyframes up{to{transform:translateY(-50%)}}
+@media (prefers-reduced-motion:reduce){.cur,.dot,.scroll{animation:none}}
+@media (max-width:860px){main{width:auto;padding:24px 20px 40px}}
 
-main{position:relative;z-index:1;min-height:calc(100vh - 140px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(32px,5vw,88px);padding:0 clamp(20px,6vw,104px) 48px;max-width:1360px;margin:0 auto}
-.mark{width:84px;height:auto;display:block;margin-bottom:22px}
-h1{margin:0;font-size:clamp(44px,5.6vw,84px);font-weight:800;font-stretch:104%;letter-spacing:-.035em;line-height:.95;color:var(--teal)}
-.sub{margin:22px 0 0;font-size:clamp(20px,1.8vw,26px);line-height:1.3;max-width:22ch}
-.by{margin:12px 0 30px;font-size:15px;color:var(--ash)}
-.form{min-height:52px;max-width:460px}
-
-.term{margin:0;background:var(--ink);border-radius:18px;box-shadow:0 30px 70px rgba(15,30,31,.22);font-family:var(--mono);font-size:clamp(12px,1.05vw,15px);color:var(--pale);overflow:hidden}
-.term .top{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid rgba(205,235,231,.1);color:var(--ash);font-size:.85em}
-.term .top i{width:10px;height:10px;border-radius:50%;background:#33403F}
-.term .top span{margin-left:10px}
-.term .body{padding:22px 24px 24px}
-.cmd{color:var(--mint)}
-.title{margin:20px 0 4px;font-family:'Archivo',sans-serif;font-weight:700;font-size:1.45em;color:var(--bone)}
-.note{color:var(--ash);font-size:.85em;margin-bottom:14px}
-.row{display:grid;grid-template-columns:7ch 9ch 1fr auto;gap:12px;white-space:nowrap;padding:10px 0;border-top:1px solid rgba(205,235,231,.08);opacity:0;transform:translateY(4px);animation:in .4s ease forwards}
-.row span:first-child,.row span:nth-child(3){color:#8FA19E}
-.row .ok{color:var(--mint)}.row .wait{color:var(--amber)}.row .no{color:var(--coral)}
-.row:nth-of-type(1){animation-delay:.5s}.row:nth-of-type(2){animation-delay:1s}.row:nth-of-type(3){animation-delay:1.5s}
-.foot{margin-top:14px;padding-top:14px;border-top:1px solid rgba(205,235,231,.1);display:flex;gap:24px;flex-wrap:wrap;color:#8FA19E;font-size:.9em;opacity:0;animation:in .4s ease 2.1s forwards}
-.foot b{color:var(--mint);font-weight:500}
-@keyframes in{to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.row,.foot{animation:none;opacity:1;transform:none}}
-
-footer{position:relative;z-index:1;padding:0 clamp(20px,4vw,56px) 24px;font-size:13px;color:var(--ash)}
-@media (max-width:860px){
-  main{grid-template-columns:1fr;padding-top:24px;gap:40px}
-  .texture::after{background:radial-gradient(ellipse 90% 45% at 50% 30%,var(--bone) 40%,rgba(243,241,234,0) 100%)}
-  .row{grid-template-columns:6ch 8ch 1fr;}
-  .row span:nth-child(3){display:none}
-}
-</style>
-</head>
-<body>
-<div class="texture" aria-hidden="true">
-<pre style="left:3%;top:6%">$ make demo
-→ payments/refund-agent
-
-refund   $42.00    auto-approved
-refund   $480.00   needs approval
-refund   $42.00    duplicate · blocked
-
-✓ ledger balanced</pre>
-<pre style="left:44%;top:3%">agent.spend   budget $5.00
-  x402  GET /quote    $0.02
-  x402  GET /quote    $0.02
-  remaining          $4.96</pre>
-<pre style="right:4%;top:9%">ledger.post   txn_0193
-  dr  refunds_payable    42.00
-  cr  cash_operating     42.00
-  ──────────────────────────
-  Σ   0.00   balanced</pre>
-<pre style="left:5%;bottom:8%">$ make demo
-→ compliance/merchant-kyb
-
-ofac.screen      no match
-ubo.verified     2 / 2
-decision         approve</pre>
-<pre style="left:40%;bottom:4%">recon   exceptions: 3
-  matched    1,284
-  missing    2
-  amount     1</pre>
-<pre style="right:6%;bottom:12%">payout   BRL 2,500.00 → USD
-  pix.in       received
-  fx.quote     locked
-  ach.out      initiated</pre>
-</div>
-
-<header class="bar">
-  <a href="/"><b>Paulo Faulstich</b></a>
-  <a href="https://www.linkedin.com/in/paulofaulstich/" rel="noopener">LinkedIn ↗</a>
-</header>
-
-<main>
-  <section>
-    <img class="mark" src="logo-mark.svg" alt="" width="84" height="84">
-    <h1>Fintech<br>Cookbook</h1>
-    <p class="sub">Runnable recipes for products that move money.</p>
-    <p class="by">A new one every two weeks, by <a href="/">Paulo Faulstich</a>.</p>
-    <div class="form">
-      <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="30d154e9-301c-4592-ab63-a3a78a428400"></script>
-    </div>
-  </section>
-
-  <figure class="term" aria-label="Example: the first recipe running">
-    <div class="top"><i></i><i></i><i></i><span>payments/refund-agent</span></div>
-    <div class="body">
-      <div class="cmd">$ make demo</div>
-      <div class="title">Refund agent with limits</div>
-      <div class="note">sandbox · fake data · no real money</div>
-      <div class="row"><span>refund</span><span>$42.00</span><span>under $50 limit</span><span class="ok">auto-approved</span></div>
-      <div class="row"><span>refund</span><span>$480.00</span><span>over limit</span><span class="wait">needs approval</span></div>
-      <div class="row"><span>refund</span><span>$42.00</span><span>duplicate</span><span class="no">blocked</span></div>
-      <div class="foot"><span><b>✓</b> ledger balanced</span><span><b>✓</b> decision documented</span></div>
-    </div>
-  </figure>
+.word{position:fixed;right:clamp(12px,2vw,32px);top:50%;transform:translateY(-50%);writing-mode:vertical-rl;z-index:0;line-height:1;font-weight:900;font-stretch:125%;font-size:clamp(90px,10vw,150px);letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px rgba(127,209,199,.35);pointer-events:none;white-space:nowrap}
+.right{position:fixed;top:0;bottom:0;right:0;width:46%;z-index:1;overflow:hidden;padding:110px 0 0 3vw;border-left:1px solid rgba(127,209,199,.12);-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+.tag{font-family:var(--mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--mint);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+@media (max-width:860px){.right,.word{display:none}}
+</style></head><body>
+<div class="glow" aria-hidden="true"></div>
+<div class="right lg" aria-hidden="true"><div class="tag"><i class="dot"></i>ledger · live</div><div data-log="40"></div></div>
+<header class="bar"><a href="/"><b>Paulo Faulstich</b></a><a href="https://www.linkedin.com/in/paulofaulstich/">LinkedIn ↗</a></header><main>
+<img class="mark" src="logo-mark-dark.svg" alt="">
+<p class="pre">$ make demo</p>
+<h1>Fintech<br>Cookbook</h1>
+<p class="sub">Runnable recipes for products that move money.</p>
+<p class="by">A new one every two weeks, by <a href="/">Paulo Faulstich</a>.</p>
+<div class="form"><script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="30d154e9-301c-4592-ab63-a3a78a428400"></script></div>
 </main>
-
-<footer>© 2026 Fintech Cookbook</footer>
+<script>
+(function(){
+var R=[["refund","$42.00","auto-approved","ok"],["refund","$480.00","needs approval","wait"],["refund","$42.00","duplicate · blocked","no"],
+["kyb","m_1043","ofac: no match","ok"],["kyb","m_1088","ubo 1/2 · review","wait"],["payout","BRL 2,500.00","pix.in received","ok"],
+["payout","USD 487.31","ach.out initiated","ok"],["recon","1,284 rows","3 exceptions","wait"],["agent","GET /quote","$0.02 · within budget","ok"],
+["agent","POST /buy","$12.00 · over budget","no"],["ledger","txn_0193","dr 42.00 · cr 42.00","ok"],["card","auth 61.20","approved","ok"],
+["chargeback","cb_221","evidence sent","wait"],["sanctions","w_772","possible match · hold","no"]];
+var s=7;function rnd(){s=(s*9301+49297)%233280;return s/233280}
+function pad(n){return (n<10?"0":"")+n}
+window.fcLines=function(n,fmt){var out=[],h=9,m=0,sec=0;for(var i=0;i<n;i++){var r=R[Math.floor(rnd()*R.length)];sec+=Math.floor(rnd()*40)+3;if(sec>59){m+=Math.floor(sec/60);sec%=60}if(m>59){h++;m%=60}
+out.push(fmt("12-07 "+pad(h)+":"+pad(m)+":"+pad(sec),r))}return out.join("")};
+})();
+</script>
+<script>
+var f=function(t,r){return '<div class="l">'+t+'  <b>'+(r[0]+"            ").slice(0,12)+(r[1]+"              ").slice(0,14)+'</b><span class="'+r[3]+'">'+r[2]+'</span></div>'};
+var nb=function(x){return x.replace(/ /g,"&nbsp;").replace(/<div&nbsp;class/g,"<div class").replace(/<span&nbsp;class/g,"<span class")};
+document.querySelectorAll("[data-log]").forEach(function(el){var h=nb(fcLines(+el.dataset.log,f));el.innerHTML=el.hasAttribute("data-loop")?h+h:h+'<div class="l">$&nbsp;<span class="cur"></span></div>'});
+</script>
 <script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
 </body>
 </html>
