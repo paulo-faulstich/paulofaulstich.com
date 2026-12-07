@@ -413,7 +413,8 @@ html.menu-on{overflow:hidden}
 .cook h2{margin:0;text-transform:none;font-weight:800;font-stretch:106%;font-size:clamp(50px,6.4vw,104px);letter-spacing:-.04em;line-height:.9;color:var(--bone)}
 .cook-sub{margin:26px 0 0;max-width:24ch;font-size:clamp(19px,1.8vw,25px);line-height:1.3;color:var(--hf2)}
 .cook-by{margin:18px 0 36px;max-width:48ch;font-size:16px;line-height:1.55;color:#A9B8B5}
-.cook-cta{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:0 24px;background:var(--hf);color:var(--btn-ink);font-size:15px;font-weight:700;text-decoration:none;transition:background .2s}
+.cook-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.cook-cta{display:inline-flex;border:1px solid var(--hf);cursor:pointer;font-family:inherit;align-items:center;gap:12px;min-height:50px;padding:0 24px;background:var(--hf);color:var(--btn-ink);font-size:15px;font-weight:700;text-decoration:none;transition:background .2s}
 .cook-cta:hover{background:var(--pop)}
 .cook-side{position:relative;border-left:1px solid rgba(127,209,199,.12);padding:clamp(72px,9vw,120px) 3vw 0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent)}
 .cook-tag{margin:0 0 18px;display:flex;align-items:center;gap:12px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--pop)}
@@ -437,3 +438,11 @@ html.menu-on{overflow:hidden}
 .beyond h4{color:var(--ember)}
 .beyond p{color:#33403F}
 .beyond a{color:var(--ink)}
+.cook-cta.cook-line{background:transparent;color:var(--bone);border-color:rgba(243,241,234,.45)}
+.cook-cta.cook-line:hover{background:rgba(243,241,234,.08);border-color:var(--bone)}
+.cook-cta[aria-expanded=true]{background:var(--pop);border-color:var(--pop)}
+.cook-form{display:none;margin-top:18px;max-width:460px;min-height:52px}
+.cook-form.is-open{display:block;animation:cook-in .35s ease}
+.cook-ok{display:none;margin:0;color:var(--hf2);font-size:15px}.cook-ok b{color:var(--bone)}
+.cook-form.done .cook-ok{display:block}
+@keyframes cook-in{from{opacity:0;transform:translateY(-6px)}}
