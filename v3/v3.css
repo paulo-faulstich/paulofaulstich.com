@@ -446,3 +446,6 @@ html.menu-on{overflow:hidden}
 .cook-ok{display:none;margin:0;color:var(--hf2);font-size:15px}.cook-ok b{color:var(--bone)}
 .cook-form.done .cook-ok{display:block}
 @keyframes cook-in{from{opacity:0;transform:translateY(-6px)}}
+
+/* Contact label in the same mint as the code accents */
+.contact .label{color:var(--pop)}
