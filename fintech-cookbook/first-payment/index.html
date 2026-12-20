@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faster reviews or fewer reviews? | Fintech Cookbook</title>
+<meta name="description" content="Compare two ways to help merchants take a first payment within 24 hours. Run a simulation with 200 fictional applications.">
+<link rel="canonical" href="https://paulofaulstich.com/fintech-cookbook/first-payment/">
+<link rel="icon" href="../favicon.svg">
+<style>
+@font-face{font-family:Archivo;src:url('../../v3/fonts/archivo.woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+body{background:#0f1e1f;color:#f3f1ea;margin:0;font:17px/1.5 Archivo,system-ui,sans-serif}
+main{max-width:780px;margin:auto;padding:24px clamp(16px,4vw,36px) 52px}
+a,small,output{color:#7fd1c7}a{text-underline-offset:4px}
+header,.line,label{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin-bottom:34px;font-size:15px;flex-wrap:wrap}
+small{font:600 12px monospace;letter-spacing:.08em}
+h1{font-size:clamp(34px,6vw,56px);letter-spacing:-.04em;line-height:1.02;margin:12px 0}
+h2{font-size:21px;line-height:1.2;margin:20px 0 10px}
+p{margin:10px 0}section{border-block:1px solid #385052;margin:20px 0;padding:16px 0}
+input{width:100%;margin:10px 0 18px;accent-color:#7fd1c7}
+output,.line b{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.track{height:10px;margin:5px 0 16px;background:#293e3f;border-radius:8px}
+.track i{height:100%;display:block;border-radius:8px;background:#7fd1c7}
+#base{background:#a1b4b4}#speed{background:#e8c07a}
+#summary{background:#193434;border-radius:12px;padding:16px;color:#cdebe7}
+button{border:1px solid #648683;color:inherit;background:transparent;padding:9px 12px;border-radius:6px;font:inherit;font-size:14px;cursor:pointer}
+button:hover{background:#244442}summary{cursor:pointer;color:#7fd1c7}
+details,footer,.hint{overflow-wrap:anywhere;font-size:15px;color:#c1d1cf}details,footer{margin-top:22px}
+:focus-visible{outline:3px solid #e8c07a;outline-offset:4px}
+</style></head>
+<body><main>
+<header><a href="https://paulofaulstich.com/fintech-cookbook/">← Fintech Cookbook</a><span>Paulo Faulstich</span></header>
+<small>RECIPE 01 / MERCHANT ONBOARDING</small>
+<h1>Faster reviews or fewer reviews?</h1>
+<p>Which change gets more merchants to their first payment within 24 hours of applying?</p>
+<p class="hint">200 fictional applications. Both rules block the same five planted matches. The other 195 merchants all eventually take a payment.</p>
+<section>
+<label for="wait">Current wait per review <output id="now" for="wait">18 h</output></label>
+<input type="range" min="0" max="48" value="18" id="wait">
+<label for="fast">Wait with faster routing <output id="next" for="fast">8 h</output></label>
+<input type="range" min="0" max="18" value="8" id="fast">
+<div class="line"><button id="reset">Reset</button><button id="share">Copy scenario link</button></div>
+<p class="hint" id="status" role="status" hidden></p>
+<h2>First payment within 24 hours</h2>
+<div aria-live="polite">
+<div class="line"><span>Current process · 57 reviews</span><b id="count0"></b></div><div class="track"><i id="base"></i></div>
+<div class="line"><span>Faster routing · 57 reviews</span><b id="count1"></b></div><div class="track"><i id="speed"></i></div>
+<div class="line"><span>Experimental rule · 18 reviews</span><b id="count2"></b></div><div class="track"><i id="rule"></i></div>
+<p id="summary"></p>
+</div>
+<p class="hint">Faster routing changes only the wait. The experimental rule keeps the current wait for the remaining reviews. A wait of 24 hours or more puts every reviewed merchant outside the target by design.</p>
+</section>
+<h2>Take this to planning</h2>
+<p>Last week, how many merchants were ready to sell while a name alert was their only open check?</p>
+<p>Compare review times with payment attempts. When checkout is disabled, look for setup attempts or support requests and mark uncertain cases separately. To estimate staff savings, measure hands-on minutes per review.</p>
+<details><summary>How the simulation works</summary>
+<p>The baseline sends unresolved name matches to a reviewer. The experiment clears an alert if both country and birth year (founding year for a business) differ from the list. Missing facts never count as differences. Other checks still apply. This is a teaching example, not a production screening policy.</p>
+<p>138 merchants skip review in both runs. Another 39 skip it only under the experimental rule. The remaining 18 go to review in both. Reviews are assumed perfect. A separate name test missed five of 33 true matches.</p>
+<p>For each approved merchant, add the review wait, if any, to a fixed synthetic delay before the first sale. Delays were drawn from ten values between 2 and 72 hours. Count totals at or below 24 hours. The model assumes no overlap, abandonment or queue feedback. It cannot estimate extra sales, safety or cost.</p>
+<p>US and UK lists downloaded Dec 7, 2026 · Seed 7 · <a href="https://github.com/paulo-faulstich/fintech-cookbook/tree/main/recipes/compliance/sanctions-screening">Review the code</a></p>
+</details>
+<footer><a href="https://fintech-cookbook.beehiiv.com/p/recipe-1-the-dog-that-tripped-a-sanctions-check">Read the Dash story</a> · <a href="https://fintech-cookbook.beehiiv.com/subscribe">Get the next recipe</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+// Hours to first sale after approval, always automatic, switched, always reviewed.
+const groups=[[2,19,7,3],[4,9,5,0],[6,11,6,2],[8,15,3,0],[12,18,4,3],[18,11,5,0],[24,19,2,4],[36,12,2,0],[48,11,3,4],[72,13,2,2]];
+function count(wait,clear){
+  return groups.reduce((total,[hours,automatic,switched,reviewed])=>
+    total+(hours<=24?automatic+(clear?switched:0):0)
+         +(hours+wait<=24?reviewed+(clear?0:switched):0),0);
+}
+function render(){
+  const wait=+el('wait').value;
+  el('fast').max=wait;
+  el('fast').value=Math.min(wait,+el('fast').value);
+  const fast=+el('fast').value;
+  el('now').textContent=wait+' h';
+  el('next').textContent=fast+' h';
+  const values=[count(wait,false),count(fast,false),count(wait,true)];
+  ['base','speed','rule'].forEach((id,i)=>{
+    el(id).style.width=100*values[i]/195+'%';
+    el('count'+i).textContent=values[i]+' / 195';
+  });
+  const [base,speed,rule]=values;
+  el('summary').textContent='Faster routing adds '+(speed-base)+' merchants to the first-day total. Fewer reviews add '+(rule-base)+'. '+(wait?'All 39 who skip review take a payment earlier. Of those, '+(rule-base)+' move inside the 24-hour window.':'At zero wait, skipping review saves no time.');
+  el('status').hidden=true;
+}
+function setScenario(wait,fast){
+  el('wait').value=wait;
+  el('fast').max=el('wait').value;
+  el('fast').value=fast;
+  render();
+}
+const params=new URLSearchParams(location.search);
+setScenario(params.get('wait')||18,params.get('fast')||8);
+el('reset').onclick=()=>setScenario(18,8);
+el('wait').oninput=el('fast').oninput=render;
+el('share').onclick=async()=>{
+  const url=document.querySelector('link[rel=canonical]').href+'?wait='+el('wait').value+'&fast='+el('fast').value;
+  try{await navigator.clipboard.writeText(url);el('status').textContent='Scenario link copied.'}
+  catch{el('status').textContent=url}
+  el('status').hidden=false;
+};
+</script></body></html>
