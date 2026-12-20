@@ -2,7 +2,14 @@
 
 > Product leadership in fintech, payments and applied AI. Technical PM & Head of Fintech & Web3 Solutions at Twism. Started as a software engineer, co-founded two startups that were acquired, and still builds. Based in Florida; works in English and Portuguese.
 
-The whole site is one page: https://paulofaulstich.com/
+Portfolio: https://paulofaulstich.com/
+
+## Fintech Cookbook
+
+One fintech product decision. One experiment you can run. Every two weeks.
+
+- Newsletter: https://paulofaulstich.com/fintech-cookbook/
+- Experiments: https://github.com/paulo-faulstich/fintech-cookbook
 
 ## Experience
 
